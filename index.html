@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>El Gran Show de la Transparencia — Felipe Salgado</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=IBM+Plex+Serif:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:         #0B0C0E;
+  --bg-2:       #111318;
+  --bg-3:       #181B22;
+  --ink:        #E8E8E6;
+  --ink-soft:   #A8A9A6;
+  --ink-mute:   #585A58;
+  --accent:     #C8A84A;
+  --accent-dim: #7A6530;
+  --red:        #8B2020;
+  --red-soft:   #C43030;
+  --green:      #2E5E3A;
+  --green-soft: #4A9A5E;
+  --line:       #1E2128;
+  --line-soft:  #282C36;
+  --mono:       'IBM Plex Mono', monospace;
+  --serif:      'IBM Plex Serif', serif;
+  --sans:       'IBM Plex Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── SCAN LINES OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,.06) 2px,
+    rgba(0,0,0,.06) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ── TOP BAR ─── */
+.topbar {
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line-soft);
+  padding: 10px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.topbar-left {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.topbar-left span { color: var(--accent); }
+.topbar-right {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: .1em;
+}
+.topbar-right .blink {
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  margin-right: 6px;
+  animation: blink 1.4s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+/* ── CLASSIFICATION BANNER ─── */
+.class-banner {
+  background: var(--accent);
+  color: #000;
+  text-align: center;
+  padding: 7px 24px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .4em;
+  text-transform: uppercase;
+}
+
+/* ── NAV ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11,12,14,.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-soft);
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  text-decoration: none;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--accent); }
+
+/* ── HERO ─── */
+.hero {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 60px 40px 80px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-soft);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(139,32,32,.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(200,168,74,.06) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: .4;
+}
+.hero-content { position: relative; z-index: 1; max-width: 900px; }
+.hero-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.hero-meta .sep { color: var(--line-soft); }
+.hero-meta .coord { color: var(--accent-dim); }
+.hero-tag {
+  display: inline-block;
+  background: var(--red);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 5vw, 58px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin-bottom: 20px;
+  color: var(--ink);
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero-sub {
+  font-family: var(--serif);
+  font-size: clamp(14px, 2vw, 18px);
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-bottom: 32px;
+  max-width: 700px;
+  line-height: 1.6;
+}
+.hero-byline {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: .15em;
+}
+.hero-byline strong { color: var(--ink-soft); }
+.hero-stamp {
+  position: absolute;
+  right: 60px;
+  bottom: 80px;
+  opacity: .12;
+  text-align: center;
+  transform: rotate(-12deg);
+}
+.hero-stamp-text {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: var(--accent);
+  border: 4px solid var(--accent);
+  padding: 10px 20px;
+  white-space: nowrap;
+}
+
+/* ── LAYOUT ─── */
+.page { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+/* ── FINDINGS BAR ─── */
+.findings-bar {
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line-soft);
+  padding: 28px 40px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background-color: var(--line-soft);
+}
+.finding-cell {
+  background: var(--bg-2);
+  padding: 20px 28px;
+  text-align: center;
+}
+.finding-num {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 6px;
+}
+.finding-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* ── ARTICLE ─── */
+article {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+/* SECTION HEADERS */
+.section-marker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  margin-top: 64px;
+}
+.section-marker:first-child { margin-top: 0; }
+.section-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent-dim);
+  letter-spacing: .2em;
+  min-width: 40px;
+}
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+}
+.section-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--ink-mute);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.2;
+  margin-bottom: 24px;
+  color: var(--ink);
+}
+h2 em { color: var(--accent); font-style: italic; }
+
+p {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+p strong { color: var(--ink); font-weight: 600; }
+p em { color: var(--accent); font-style: italic; }
+
+/* PULLQUOTE */
+.pullquote {
+  border-left: 3px solid var(--accent);
+  margin: 40px 0;
+  padding: 24px 32px;
+  background: var(--bg-2);
+  position: relative;
+}
+.pullquote::before {
+  content: '"';
+  position: absolute;
+  top: -8px;
+  left: 24px;
+  font-family: var(--serif);
+  font-size: 72px;
+  color: var(--accent-dim);
+  line-height: 1;
+  opacity: .4;
+}
+.pullquote p {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink);
+  line-height: 1.7;
+  margin: 0;
+}
+.pullquote-source {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-top: 12px;
+  display: block;
+}
+
+/* CALLOUT */
+.callout {
+  background: var(--bg-3);
+  border: 1px solid var(--line-soft);
+  border-top: 3px solid var(--red-soft);
+  padding: 28px 32px;
+  margin: 40px 0;
+}
+.callout-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--red-soft);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.callout p {
+  font-size: 15px;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* EVIDENCE TABLE */
+.evidence-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 36px 0;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.evidence-table thead tr {
+  border-bottom: 2px solid var(--accent-dim);
+}
+.evidence-table th {
+  text-align: left;
+  padding: 10px 14px;
+  color: var(--ink-mute);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 10px;
+}
+.evidence-table tbody tr {
+  border-bottom: 1px solid var(--line);
+  transition: background .15s;
+}
+.evidence-table tbody tr:hover { background: var(--bg-2); }
+.evidence-table td {
+  padding: 12px 14px;
+  color: var(--ink-soft);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.evidence-table td:first-child { color: var(--accent); font-weight: 500; }
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.badge.resolved { background: rgba(74,154,94,.15); color: var(--green-soft); border: 1px solid rgba(74,154,94,.3); }
+.badge.unresolved { background: rgba(196,48,48,.12); color: var(--red-soft); border: 1px solid rgba(196,48,48,.3); }
+.badge.balloon { background: rgba(200,168,74,.1); color: var(--accent); border: 1px solid rgba(200,168,74,.25); }
+.badge.birds { background: rgba(74,154,94,.1); color: var(--green-soft); border: 1px solid rgba(74,154,94,.2); }
+
+/* INCONSISTENCY BOX */
+.inconsistency {
+  background: rgba(139,32,32,.08);
+  border: 1px solid rgba(196,48,48,.25);
+  padding: 28px 32px;
+  margin: 40px 0;
+  position: relative;
+}
+.inconsistency::before {
+  content: '⚠';
+  position: absolute;
+  top: -14px;
+  left: 32px;
+  background: var(--red-soft);
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 10px;
+  font-family: var(--mono);
+  letter-spacing: .1em;
+}
+.inconsistency-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--red-soft);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  margin-top: 4px;
+}
+.inconsistency p {
+  font-size: 15px;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* VERDICT */
+.verdict {
+  border: 1px solid var(--line-soft);
+  background: var(--bg-2);
+  padding: 40px;
+  margin: 56px 0 0;
+}
+.verdict-header {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.verdict-items {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.verdict-item {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.verdict-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent-dim);
+  font-weight: 600;
+  padding-top: 2px;
+}
+.verdict-item p {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.6;
+}
+.verdict-item p strong { color: var(--ink); }
+
+/* SIGNATURE */
+.signature {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-soft);
+}
+.sig-name {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.sig-bio {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-mute);
+  line-height: 1.6;
+  max-width: 560px;
+  letter-spacing: .03em;
+}
+.sig-date {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent-dim);
+  letter-spacing: .15em;
+  margin-top: 12px;
+}
+
+/* SIDEBAR */
+.layout-with-sidebar {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.sidebar {
+  border-left: 1px solid var(--line-soft);
+  padding: 80px 32px;
+  position: sticky;
+  top: 60px;
+  height: fit-content;
+}
+.sidebar-section { margin-bottom: 48px; }
+.sidebar-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--ink-mute);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.sidebar-item {
+  margin-bottom: 16px;
+}
+.sidebar-item-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.sidebar-item-value {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.sidebar-item-value.red { color: var(--red-soft); }
+.sidebar-item-value.green { color: var(--green-soft); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg-2);
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+  margin-top: 80px;
+}
+.footer-col-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--ink-mute);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.footer-col p {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-mute);
+  line-height: 1.6;
+  margin: 0;
+}
+.footer-col a {
+  color: var(--accent-dim);
+  text-decoration: none;
+}
+.footer-col a:hover { color: var(--accent); }
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.footer-bottom p {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: .1em;
+  margin: 0;
+}
+
+/* TICKER */
+.ticker-wrap {
+  overflow: hidden;
+  background: var(--bg-3);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  padding: 10px 0;
+}
+.ticker-track {
+  display: flex;
+  gap: 48px;
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+.ticker-item {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.ticker-item.accent { color: var(--accent-dim); }
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .findings-bar { grid-template-columns: 1fr 1fr; }
+  .layout-with-sidebar { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  article { padding: 60px 24px; }
+  .hero { padding: 40px 24px 60px; }
+  nav { padding: 14px 24px; }
+  .nav-links { display: none; }
+  footer { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  .hero-stamp { display: none; }
+}
+@media (max-width: 600px) {
+  .findings-bar { grid-template-columns: 1fr 1fr; gap: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <span>PURSUE</span> · ANÁLISIS INDEPENDIENTE · EDITORIAL SERIES
+  </div>
+  <div class="topbar-right">
+    <span class="blink"></span>
+    PUBLICADO: 08 MAY 2026 · WAR.GOV/UFO RELEASE 01
+  </div>
+</div>
+
+<!-- CLASSIFICATION BANNER -->
+<div class="class-banner">DESCLASIFICADO PARA PUBLICACIÓN · EDITORIAL DE AUTOR</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Felipe Salgado · Editorial</div>
+  <ul class="nav-links">
+    <li><a href="#hallazgos">Hallazgos</a></li>
+    <li><a href="#casos">Casos</a></li>
+    <li><a href="#inconsistencias">Inconsistencias</a></li>
+    <li><a href="#veredicto">Veredicto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-meta">
+      <span>Editorial</span>
+      <span class="sep">·</span>
+      <span>8 de mayo, 2026</span>
+      <span class="sep">·</span>
+      <span class="coord">38°52′15″N, 77°03′18″W</span>
+      <span class="sep">·</span>
+      <span>war.gov/UFO · Release 01</span>
+    </div>
+    <div class="hero-tag">Análisis · UAP / OVNI</div>
+    <h1>El Gran Show de<br/>la <em>Transparencia</em></h1>
+    <p class="hero-sub">Lo que Washington realmente reveló sobre los OVNIs — y lo que el silencio dice más alto que los archivos.</p>
+    <div class="hero-byline">Por <strong>Felipe Salgado</strong> · Estratega IA · Asesor UNICEF Chile</div>
+  </div>
+  <div class="hero-stamp">
+    <div class="hero-stamp-text">CLEARED<br/>FOR RELEASE<br/>MAY 8 · 2026</div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item accent">PURSUE</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">0 archivos publicados en el lanzamiento</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item accent">AARO</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">18 casos · 5 globos · 3 aves · 6 sin resolver</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item accent">ORNL</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Muestra metálica "1947": aluminio industrial ordinario</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item accent">DEPARTAMENTO DE GUERRA</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Hegseth · Gabbard · Patel · Isaacman</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item accent">PURSUE</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">0 archivos publicados en el lanzamiento</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item accent">AARO</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">18 casos · 5 globos · 3 aves · 6 sin resolver</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item accent">ORNL</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Muestra metálica "1947": aluminio industrial ordinario</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item accent">DEPARTAMENTO DE GUERRA</span>
+    <span class="ticker-item">·</span>
+    <span class="ticker-item">Hegseth · Gabbard · Patel · Isaacman</span>
+    <span class="ticker-item">·</span>
+  </div>
+</div>
+
+<!-- FINDINGS BAR -->
+<div class="findings-bar" id="hallazgos">
+  <div class="finding-cell">
+    <span class="finding-num">0</span>
+    <span class="finding-label">Archivos publicados<br/>en el lanzamiento oficial</span>
+  </div>
+  <div class="finding-cell">
+    <span class="finding-num">18</span>
+    <span class="finding-label">Casos UAP documentados<br/>por AARO (PR-001 a PR-018)</span>
+  </div>
+  <div class="finding-cell">
+    <span class="finding-num">5</span>
+    <span class="finding-label">Casos resueltos<br/>como globos comunes</span>
+  </div>
+  <div class="finding-cell">
+    <span class="finding-num">2</span>
+    <span class="finding-label">Muestras metálicas testadas<br/>por ORNL · resultado: ordinarias</span>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="layout-with-sidebar">
+
+  <!-- ARTICLE -->
+  <article>
+
+    <!-- INTRO -->
+    <div class="section-marker">
+      <span class="section-num">00</span>
+      <div class="section-line"></div>
+      <span class="section-tag">Apertura</span>
+    </div>
+
+    <p>El 8 de mayo de 2026, el gobierno de Estados Unidos activó con bombo y platillos el sistema <strong>PURSUE</strong> — <em>Presidential Unsealing and Reporting System for UAP Encounters</em> — un portal alojado en <code style="font-family:var(--mono);font-size:14px;color:var(--accent);background:var(--bg-2);padding:2px 6px;">war.gov/UFO</code> destinado a publicar décadas de archivos clasificados sobre fenómenos aéreos no identificados. Cuatro de los funcionarios más poderosos del país lo firmaron: Pete Hegseth, Secretario de Guerra; Tulsi Gabbard, Directora de Inteligencia Nacional; Kash Patel, Director del FBI; y Jared Isaacman, Administrador de la NASA.</p>
+
+    <p>El problema: al momento del lanzamiento, el portal mostraba <strong>cero archivos</strong>.</p>
+
+    <p>Bienvenidos al teatro de la transparencia.</p>
+
+    <!-- SECCIÓN 1 -->
+    <div class="section-marker" id="casos">
+      <span class="section-num">01</span>
+      <div class="section-line"></div>
+      <span class="section-tag">Los 18 casos AARO</span>
+    </div>
+
+    <h2>Lo que sí existe: dieciocho casos, <em>muchos globos</em></h2>
+
+    <p>Mientras PURSUE preparaba su gran estreno vacío, la Oficina de Resolución de Anomalías en Todos los Dominios (AARO) ya tenía publicados 18 casos con video infrarrojo de plataformas militares, catalogados del PR-001 al PR-018. Son el material más concreto disponible. Y revelan algo que no encaja con la narrativa de lo extraordinario.</p>
+
+    <table class="evidence-table">
+      <thead>
+        <tr>
+          <th>Caso</th>
+          <th>Región / Año</th>
+          <th>Resolución</th>
+          <th>Notas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PR-001</td>
+          <td>África · 2022</td>
+          <td><span class="badge unresolved">Sin resolver</span></td>
+          <td>Objeto físico confirmado, sin identificación</td>
+        </tr>
+        <tr>
+          <td>PR-002</td>
+          <td>África · 2022</td>
+          <td><span class="badge birds">Resuelto: Aves</span></td>
+          <td>&gt;95% probabilidad aves migratorias</td>
+        </tr>
+        <tr>
+          <td>PR-003</td>
+          <td>África · 2024</td>
+          <td><span class="badge birds">Resuelto: Aves</span></td>
+          <td>Patrón de vuelo en formación, IR consistente</td>
+        </tr>
+        <tr>
+          <td>PR-004</td>
+          <td>Europa · 2022</td>
+          <td><span class="badge balloon">Resuelto: Globo</span></td>
+          <td>Dirección y velocidad consistente con el viento</td>
+        </tr>
+        <tr>
+          <td>PR-006</td>
+          <td>Europa · 2022</td>
+          <td><span class="badge balloon">Resuelto: Globo</span></td>
+          <td>Morfología confirmada, objeto ligero</td>
+        </tr>
+        <tr>
+          <td>PR-007</td>
+          <td>Europa · 2022</td>
+          <td><span class="badge resolved">Cerrado: No anómalo</span></td>
+          <td>Aeronave convencional no identificable por origen</td>
+        </tr>
+        <tr>
+          <td>PR-009</td>
+          <td>Europa · 2022</td>
+          <td><span class="badge balloon">Resuelto: Globo</span></td>
+          <td>20 segundos · confirmado ligero</td>
+        </tr>
+        <tr>
+          <td>PR-010</td>
+          <td>Europa · 2022</td>
+          <td><span class="badge balloon">Resuelto: Globo</span></td>
+          <td>7 min 56 seg · sensor IR plataforma militar</td>
+        </tr>
+        <tr>
+          <td>PR-008</td>
+          <td>Europa · 2022</td>
+          <td><span class="badge unresolved">Sin resolver</span></td>
+          <td>Firma térmica sin fuente determinable</td>
+        </tr>
+        <tr>
+          <td>PR-011</td>
+          <td>Europa · 2021</td>
+          <td><span class="badge unresolved">Bajo análisis</span></td>
+          <td>2 min 8 seg · análisis de atributos físicos en curso</td>
+        </tr>
+        <tr>
+          <td>PR-012–015</td>
+          <td>Europa · 2022</td>
+          <td><span class="badge unresolved">Sin resolver</span></td>
+          <td>4 casos: objetos físicos confirmados, "no merecen más análisis"</td>
+        </tr>
+        <tr>
+          <td>PR-016</td>
+          <td>Europa · 2023</td>
+          <td><span class="badge birds">Resuelto: Aves</span></td>
+          <td>25 seg · pulsación IR consistente con aleteo</td>
+        </tr>
+        <tr>
+          <td>PR-017</td>
+          <td>Europa · 2024</td>
+          <td><span class="badge unresolved">Sin resolver</span></td>
+          <td>30 seg · cámara de celular · datos insuficientes</td>
+        </tr>
+        <tr>
+          <td>PR-018</td>
+          <td>Europa · 2024</td>
+          <td><span class="badge unresolved">Sin resolver</span></td>
+          <td>10 min 30 seg · objeto físico, "no notable"</td>
+        </tr>
+        <tr>
+          <td>—</td>
+          <td>Medio Oriente · 2024</td>
+          <td><span class="badge balloon">Resuelto: Globo</span></td>
+          <td>Globo de foil reflectante <strong style="color:var(--ink);">de uso doméstico</strong> · cumpleaños</td>
+        </tr>
+        <tr>
+          <td>—</td>
+          <td>Medio Oriente · 2023–2024</td>
+          <td><span class="badge unresolved">Sin resolver</span></td>
+          <td>Contraste térmico · sin telemetría corroborante</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>De los 18 casos: <strong>cinco están resueltos como globos</strong>. Uno de ellos — en Medio Oriente, 2024 — fue identificado con alta confianza como un <strong>globo de foil reflectante de uso doméstico</strong>, del tipo que se compra para fiestas de cumpleaños. Sensores infrarrojos de última generación, a bordo de plataformas militares de miles de millones de dólares, rastreando un globo de fiesta.</p>
+
+    <!-- SECCIÓN 2 -->
+    <div class="section-marker" id="inconsistencias">
+      <span class="section-num">02</span>
+      <div class="section-line"></div>
+      <span class="section-tag">Inconsistencia central</span>
+    </div>
+
+    <h2>La frase que <em>lo dice todo</em></h2>
+
+    <p>En al menos seis casos europeos (2021–2024), AARO emite una evaluación que merece detenerse y releerla con atención:</p>
+
+    <div class="pullquote">
+      <p>AARO assesses, with high confidence, that the footage depicts the presence of a physical object. The object's morphological features, performance characteristics, and behaviors are unremarkable and do <strong>not warrant further analysis</strong>.</p>
+      <span class="pullquote-source">AARO · Casos PR-012 a PR-015, PR-018 · Europa 2022–2024</span>
+    </div>
+
+    <div class="inconsistency">
+      <div class="inconsistency-label">Inconsistencia documentada</div>
+      <p>El gobierno admite con <strong>alta confianza</strong> la existencia de un objeto físico real que <strong>no puede identificar</strong> — y simultáneamente declara que <strong>no merece más investigación</strong>. Esta ecuación no es científica. Es burocrática. Cierra casos sin resolverlos, y lo hace con el lenguaje de la certeza.</p>
+    </div>
+
+    <p>Si el objetivo declarado del programa es la transparencia y la resolución, ¿cómo se justifica cerrar administrativamente casos de objetos físicos no identificados por considerarlos "poco notables"? La pregunta no es si son extraterrestres — eso sería especular. La pregunta es por qué <em>"no anómalo" equivale automáticamente a "no merece investigación"</em>.</p>
+
+    <!-- SECCIÓN 3: ORNL -->
+    <div class="section-marker">
+      <span class="section-num">03</span>
+      <div class="section-line"></div>
+      <span class="section-tag">Las muestras metálicas</span>
+    </div>
+
+    <h2>Los metales del <em>misterio</em></h2>
+
+    <p>Quizás el hallazgo más sólido y menos comentado es el trabajo encargado por AARO al <strong>Oak Ridge National Laboratory (ORNL)</strong>, el laboratorio de referencia del Departamento de Energía para análisis de materiales avanzados. Les entregaron dos muestras físicas con alegatos extraordinarios:</p>
+
+    <div class="callout">
+      <div class="callout-label">Muestra 1 · Ohio · mediados de los 90</div>
+      <p><strong>Aleación de aluminio</strong> supuestamente con propiedades composicionales anómalas, recuperada en Ohio. Análisis ORNL: <em>"consistent with an ordinary aluminum alloy made for common applications."</em> Metal industrial estándar.</p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-label">Muestra 2 · Supuestamente 1947 · [Roswell implícito]</div>
+      <p><strong>Aleación de magnesio</strong> de la que se alegaba públicamente haber sido recuperada en 1947 — con la implicación de Roswell que cualquier lector puede inferir — y que supuestamente funcionaba como <strong>guía de ondas de terahertz capaz de generar efectos antigravitacionales</strong>. Análisis ORNL: nada fuera de lo ordinario en composición elemental ni estructura.</p>
+    </div>
+
+    <p>El gobierno de Estados Unidos contrató a su laboratorio más sofisticado para analizar lo que algunos describían como tecnología no humana. Los resultados: <strong>aluminio común y magnesio convencional</strong>. Si esto fue alguna vez un secreto, ahora sabemos por qué no valía la pena guardarlo.</p>
+
+    <!-- SECCIÓN 4: GEOGRAFÍA -->
+    <div class="section-marker">
+      <span class="section-num">04</span>
+      <div class="section-line"></div>
+      <span class="section-tag">El sesgo geográfico</span>
+    </div>
+
+    <h2>El mapa que nadie <em>menciona</em></h2>
+
+    <p>Hay un detalle en los 18 casos publicados que pasa desapercibido: <strong>todos provienen de zonas de operaciones militares activas</strong>. Comando Europeo, Comando de África, Medio Oriente. No hay reportes de Alaska, la Antártica, el Pacífico Sur, ni de ninguna zona sin cobertura de sensores militares densos.</p>
+
+    <div class="pullquote">
+      <p>El mapa de UAPs publicado por el gobierno no es un mapa de dónde ocurren los fenómenos. Es un mapa de la presencia militar global de Estados Unidos.</p>
+      <span class="pullquote-source">Análisis independiente · Felipe Salgado · 2026</span>
+    </div>
+
+    <p>Esto no prueba que los UAPs estén concentrados en zonas de conflicto. Prueba que el sistema de detección está concentrado allí. Cuando tienes sensores infrarrojos sofisticados desplegados en zonas operativas, todo objeto volador se convierte en un candidato a reporte. La ausencia de datos desde el 70% del planeta no es evidencia de ausencia del fenómeno — es evidencia de ausencia de observadores.</p>
+
+    <!-- SECCIÓN 5: DOW -->
+    <div class="section-marker">
+      <span class="section-num">05</span>
+      <div class="section-line"></div>
+      <span class="section-tag">El nombre importa</span>
+    </div>
+
+    <h2>El <em>Departamento de Guerra</em> y sus palabras</h2>
+
+    <p>Ningún editorial sobre estos documentos debería omitir el contexto del recipiente: el portal de desclasificación está alojado en <strong>war.gov</strong>, sitio del <em>Departamento de Guerra</em> — el antiguo Departamento de Defensa, renombrado por la administración Trump. El lenguaje importa.</p>
+
+    <p>La elección de llamar "Departamento de Guerra" a la institución que ahora gestiona la apertura de archivos sobre fenómenos aéreos inexplicados crea un marco semántico particular: lo que se revela no es exploración científica. Es documentación bélica. La transparencia no viene del laboratorio ni del observatorio — viene del cuartel general.</p>
+
+    <p>Pete Hegseth declaró que los archivos <em>"han alimentado especulación justificada"</em>. Tiene razón. Pero la especulación justificada requiere datos, no declaraciones. Y los datos, por ahora, siguen siendo escasos, fragmentarios y cargados de lenguaje institucional diseñado para decir lo menos posible mientras parecen decir mucho.</p>
+
+    <!-- VEREDICTO -->
+    <div class="section-marker" id="veredicto">
+      <span class="section-num">06</span>
+      <div class="section-line"></div>
+      <span class="section-tag">Veredicto provisional</span>
+    </div>
+
+    <h2>Lo que los documentos <em>realmente</em> revelaron</h2>
+
+    <p>Lo que el gobierno americano ha revelado hasta ahora no es la existencia de inteligencia extraterrestre ni tecnología no humana. Lo que ha revelado es esto:</p>
+
+    <div class="verdict">
+      <div class="verdict-header">// HALLAZGOS VERIFICABLES · ANÁLISIS INDEPENDIENTE · 08.05.2026</div>
+      <div class="verdict-items">
+        <div class="verdict-item">
+          <span class="verdict-num">01</span>
+          <p>Que los sensores infrarrojos más avanzados de la mayor potencia militar del mundo <strong>confunden globos de cumpleaños y bandadas de aves con fenómenos anómalos</strong> con suficiente frecuencia como para que sean mayoría en el catálogo público. Eso no es un dato sobre lo inexplicable — es un dato sobre las limitaciones del sistema de detección.</p>
+        </div>
+        <div class="verdict-item">
+          <span class="verdict-num">02</span>
+          <p>Que existen objetos físicos no identificados en espacios aéreos militares que el gobierno no puede explicar — y ha decidido, en varios casos, <strong>no intentarlo más</strong>, cerrando administrativamente casos activos con la frase "no merece más análisis".</p>
+        </div>
+        <div class="verdict-item">
+          <span class="verdict-num">03</span>
+          <p>Que los materiales físicos supuestamente de origen no humano — incluida una muestra alegadamente recuperada en 1947 con capacidades antigravitacionales — son, según el análisis del laboratorio más sofisticado del Estado, <strong>metales industriales ordinarios</strong>.</p>
+        </div>
+        <div class="verdict-item">
+          <span class="verdict-num">04</span>
+          <p>Que el acto político de la transparencia puede ejecutarse <strong>perfectamente sin entregar ningún archivo</strong>, siempre que los titulares sean suficientemente dramáticos y los firmantes suficientemente poderosos.</p>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:40px;">La verdad que estos documentos revelan no es sobre extraterrestres. Es sobre cómo funciona la comunicación institucional cuando el secreto ya no es sostenible políticamente: se sustituye por el espectáculo de la apertura.</p>
+
+    <p>El portal <code style="font-family:var(--mono);font-size:14px;color:var(--accent);background:var(--bg-2);padding:2px 6px;">war.gov/UFO</code> abrió hoy. Tiene cero archivos. Y esa es, paradójicamente, la información más reveladora de todas.</p>
+
+    <!-- FIRMA -->
+    <div class="signature">
+      <div class="sig-name">Felipe Salgado</div>
+      <div class="sig-bio">Estratega de inteligencia artificial y tecnología. Asesor de UNICEF Chile en fundraising con IA y blockchain. Mentor ETHDenver 2023 & 2025. Finalista Startup World Cup · Silicon Valley 2023. Fundador de Vibramente, primera escuela de IA en Ecuador.</div>
+      <div class="sig-date">8 DE MAYO, 2026 · PUBLICADO EN ANÁLISIS INDEPENDIENTE</div>
+    </div>
+
+  </article>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">// PURSUE · Estado del portal</div>
+      <div class="sidebar-item">
+        <div class="sidebar-item-title">Archivos en Release 01</div>
+        <div class="sidebar-item-value red">0 FILES</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-item-title">Fecha declarada</div>
+        <div class="sidebar-item-value">MAY 8, 2026</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-item-title">Firmantes</div>
+        <div class="sidebar-item-value">4 funcionarios</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-item-title">Directiva presidencial</div>
+        <div class="sidebar-item-value">19 FEB 2026</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">// AARO · Casos PR-001→018</div>
+      <div class="sidebar-item">
+        <div class="sidebar-item-title">Total casos</div>
+        <div class="sidebar-item-value">18</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-item-title">Resueltos: Globos</div>
+        <div class="sidebar-item-value">5 casos</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-item-title">Resueltos: Aves</div>
+        <div class="sidebar-item-value">3 casos</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-item-title">Sin resolver</div>
+        <div class="sidebar-item-value red">≥ 6 casos</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-item-title">Zonas geográficas</div>
+        <div class="sidebar-item-value">EUCOM · AFRICOM · ME</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">// ORNL · Análisis materiales</div>
+      <div class="sidebar-item">
+        <div class="sidebar-item-title">Muestra aluminio Ohio</div>
+        <div class="sidebar-item-value green">ORDINARIO</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-item-title">Muestra Mg "1947"</div>
+        <div class="sidebar-item-value green">SIN ANOMALÍAS</div>
+      </div>
+      <div class="sidebar-item">
+        <div class="sidebar-item-title">Alegato original</div>
+        <div class="sidebar-item-value red">ANTIGRAVEDAD</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-label">// Fuentes verificadas</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="https://www.war.gov/UFO/" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:10px;color:var(--accent-dim);text-decoration:none;letter-spacing:.05em;">war.gov/UFO ↗</a>
+        <a href="https://www.aaro.mil/UAP-Cases/Official-UAP-Imagery/" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:10px;color:var(--accent-dim);text-decoration:none;letter-spacing:.05em;">aaro.mil · UAP Imagery ↗</a>
+        <a href="https://www.aaro.mil/UAP-Records/" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:10px;color:var(--accent-dim);text-decoration:none;letter-spacing:.05em;">aaro.mil · UAP Records ↗</a>
+        <a href="https://www.war.gov/News/Releases/Release/Article/4480582/" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:10px;color:var(--accent-dim);text-decoration:none;letter-spacing:.05em;">DOW Press Release ↗</a>
+      </div>
+    </div>
+
+  </aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-col">
+    <div class="footer-col-label">Editorial</div>
+    <p>Análisis independiente sobre los documentos UAP del gobierno de EE.UU. publicados en el marco del programa PURSUE · Mayo 2026.</p>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-label">Autor</div>
+    <p>Felipe Salgado · Estratega IA<br/>Asesor UNICEF Chile<br/>Fundador Vibramente<br/><a href="https://vibramente.studio">vibramente.studio</a></p>
+  </div>
+  <div class="footer-col">
+    <div class="footer-col-label">Fuentes primarias</div>
+    <p>
+      <a href="https://www.war.gov/UFO/" target="_blank">war.gov/UFO</a><br/>
+      <a href="https://www.aaro.mil/" target="_blank">aaro.mil</a><br/>
+      DOW Press Release #4480582<br/>
+      ORNL Materials Analysis Reports
+    </p>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Felipe Salgado · Todos los derechos reservados · Editorial de autor</p>
+  <p style="font-family:var(--mono);font-size:10px;color:var(--ink-mute);">ANÁLISIS INDEPENDIENTE · NO AFILIADO AL GOBIERNO DE EE.UU.</p>
+</div>
+
+</body>
+</html>
